@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/widgets.dart';
 import 'package:hoopslife_synthese/models/auth_user.dart';
 import 'package:hoopslife_synthese/locator.dart';
 import 'package:hoopslife_synthese/main.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hoopslife_synthese/services/auth_service.dart';
 import 'package:hoopslife_synthese/services/database_service.dart';
 import 'package:hoopslife_synthese/services/preferences_service.dart';
@@ -65,6 +65,27 @@ void main() {
     expect(find.text('Météo des entraînements'), findsOneWidget);
   });
 
+  testWidgets('new event can be saved from its navigation route', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const HoopsLifeApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Ajouter'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Entraînement de tirs',
+    );
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+
+    final database = getIt<DatabaseService>() as FakeDatabaseService;
+    expect(database.events, hasLength(1));
+    expect(database.events.single.title, 'Entraînement de tirs');
+    expect(find.text('Entraînement de tirs'), findsOneWidget);
+  });
+
   testWidgets('new user can open the account creation form and register', (
     tester,
   ) async {
@@ -98,6 +119,9 @@ void main() {
     await tester.tap(find.text('Créer mon compte'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ton jeu commence\nbien avant le terrain.'), findsOneWidget);
+    expect(
+      find.text('Ton jeu commence\nbien avant le terrain.'),
+      findsOneWidget,
+    );
   });
 }

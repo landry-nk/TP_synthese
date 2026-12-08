@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import '../providers/events_provider.dart';
 import '../models/sport_event.dart';
 import '../utils/formatters.dart';
 import 'event_form_page.dart';
@@ -23,9 +25,13 @@ class EventDetailPage extends StatelessWidget {
             tooltip: 'Modifier',
             icon: const Icon(Icons.edit_outlined),
             onPressed: () async {
+              final eventsProvider = context.read<EventsProvider>();
               final updated = await Navigator.of(context).push<SportEvent>(
                 MaterialPageRoute(
-                  builder: (_) => EventFormPage(event: event),
+                  builder: (_) => ChangeNotifierProvider<EventsProvider>.value(
+                    value: eventsProvider,
+                    child: EventFormPage(event: event),
+                  ),
                 ),
               );
               if (context.mounted && updated != null) {

@@ -33,13 +33,15 @@ class _EventFormPageState extends State<EventFormPage> {
     _type = event?.type ?? EventType.entrainement;
     _startsAt =
         event?.startsAt ??
-        DateTime.now().add(const Duration(days: 1)).copyWith(
-          hour: 17,
-          minute: 0,
-          second: 0,
-          millisecond: 0,
-          microsecond: 0,
-        );
+        DateTime.now()
+            .add(const Duration(days: 1))
+            .copyWith(
+              hour: 17,
+              minute: 0,
+              second: 0,
+              millisecond: 0,
+              microsecond: 0,
+            );
   }
 
   @override
@@ -124,9 +126,8 @@ class _EventFormPageState extends State<EventFormPage> {
           children: [
             Text(
               'Planifie ton prochain rendez-vous.',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 22),
             DropdownButtonFormField<EventType>(

@@ -25,7 +25,9 @@ class GoalsPage extends StatelessWidget {
     } catch (exception) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Impossible d’enregistrer cet objectif.')),
+          const SnackBar(
+            content: Text('Impossible d’enregistrer cet objectif.'),
+          ),
         );
       }
     }
@@ -53,9 +55,8 @@ class GoalsPage extends StatelessWidget {
     try {
       await context.read<GoalsProvider>().deleteGoal(goal);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Objectif supprimé')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Objectif supprimé')));
       }
     } catch (exception) {
       if (context.mounted) {
@@ -105,9 +106,8 @@ class GoalsPage extends StatelessWidget {
             children: [
               Text(
                 'Petits progrès,\ngrandes saisons.',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+                style: Theme.of(context).textTheme.headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 8),
               Text(
@@ -156,6 +156,7 @@ class GoalsPage extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'add-goal',
         onPressed: () => _addGoal(context),
         tooltip: 'Ajouter un objectif',
         child: const Icon(Icons.add),
@@ -189,9 +190,8 @@ class _GoalCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     goal.title,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
                 IconButton(
@@ -291,7 +291,9 @@ class _GoalDialogState extends State<_GoalDialog> {
             TextFormField(
               controller: _title,
               autofocus: true,
-              decoration: const InputDecoration(labelText: 'Ex. Lancers francs'),
+              decoration: const InputDecoration(
+                labelText: 'Ex. Lancers francs',
+              ),
               validator: (value) => value == null || value.trim().isEmpty
                   ? 'Écris un titre.'
                   : null,

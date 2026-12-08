@@ -33,8 +33,14 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _addEvent() async {
+    final eventsProvider = context.read<EventsProvider>();
     final event = await Navigator.of(context).push<SportEvent>(
-      MaterialPageRoute(builder: (_) => const EventFormPage()),
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider<EventsProvider>.value(
+          value: eventsProvider,
+          child: const EventFormPage(),
+        ),
+      ),
     );
     if (!mounted || event == null) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -43,8 +49,14 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _openEvent(SportEvent event) async {
+    final eventsProvider = context.read<EventsProvider>();
     await Navigator.of(context).push<SportEvent>(
-      MaterialPageRoute(builder: (_) => EventDetailPage(event: event)),
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider<EventsProvider>.value(
+          value: eventsProvider,
+          child: EventDetailPage(event: event),
+        ),
+      ),
     );
   }
 
@@ -82,9 +94,9 @@ class _HomePageState extends State<HomePage> {
       );
     } catch (exception) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('La suppression a échoué.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('La suppression a échoué.')));
     }
   }
 
@@ -106,6 +118,7 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'add-event',
         onPressed: _addEvent,
         icon: const Icon(Icons.add),
         label: const Text('Ajouter'),
@@ -123,10 +136,8 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 4),
           Text(
             'Ton jeu commence\nbien avant le terrain.',
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              height: 1.12,
-            ),
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w800, height: 1.12),
           ),
           const SizedBox(height: 20),
           const WeatherCard(),
@@ -255,9 +266,8 @@ class _EventCard extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       event.title,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 3),
                     Text(
